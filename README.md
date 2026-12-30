@@ -1,6 +1,6 @@
 # GuoguoDad 的个人博客
 
-用 **Vite + React + TypeScript + Tailwind CSS** 写的前端博客，内容来自掘金账号 [GuoguoDad](https://juejin.cn/user/1636507895210350/posts)。
+用 **Vite + React + TypeScript + Tailwind CSS** 写的前端博客。
 文章与作者信息统一存放在 PostgreSQL 中，由 `server/` 下的 **NestJS + TypeORM** 服务提供查询接口，前端运行时全部通过接口获取数据；`src/content/posts/*.md` 作为内容源文件保留，由导入脚本写入数据库，运行时不直接读取。
 
 ## 特性
