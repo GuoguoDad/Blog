@@ -1,0 +1,536 @@
+@import "tailwindcss";
+
+/* 由 <html class="dark"> 控制的深色模式 */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans:
+    "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "PingFang SC",
+    "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif;
+  --font-mono:
+    "JetBrains Mono", ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono",
+    monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    color-scheme: light;
+  }
+
+  html.dark {
+    color-scheme: dark;
+  }
+
+  body {
+    margin: 0;
+    background-color: #ffffff;
+    color: #27272a;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: #bfdbfe;
+    color: #1e3a8a;
+  }
+
+  html.dark body {
+    background-color: #09090b;
+    color: #d4d4d8;
+  }
+
+  html.dark ::selection {
+    background: #1e3a8a;
+    color: #dbeafe;
+  }
+
+  button,
+  a {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+/* ---------- 通用工具类 ---------- */
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+input[type="search"]::-webkit-search-cancel-button,
+input[type="search"]::-webkit-search-decoration {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.hero-dots {
+  background-image: radial-gradient(circle at 1px 1px, rgba(24, 24, 27, 0.09) 1px, transparent 0);
+  background-size: 22px 22px;
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 0%, #000 35%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 0%, #000 35%, transparent 100%);
+}
+
+@keyframes card-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.card-enter {
+  animation: card-rise 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+
+summary.toc-summary {
+  list-style: none;
+}
+summary.toc-summary::-webkit-details-marker {
+  display: none;
+}
+details[open] .toc-chevron {
+  transform: rotate(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .card-enter {
+    animation: none;
+  }
+}
+
+/* ---------- 文章正文排版 ---------- */
+
+.prose-article {
+  color: #27272a;
+  font-size: 1rem;
+  line-height: 1.85;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+@media (min-width: 640px) {
+  .prose-article {
+    font-size: 1.0625rem;
+  }
+}
+
+.prose-article > :first-child {
+  margin-top: 0;
+}
+.prose-article > :last-child {
+  margin-bottom: 0;
+}
+
+.prose-article p {
+  margin: 1.15em 0;
+}
+
+.prose-article h1,
+.prose-article h2,
+.prose-article h3,
+.prose-article h4,
+.prose-article h5 {
+  position: relative;
+  color: #18181b;
+  font-weight: 700;
+  line-height: 1.38;
+  letter-spacing: -0.01em;
+  scroll-margin-top: 6rem;
+}
+
+.prose-article h1 {
+  margin: 2.1em 0 0.85em;
+  padding-bottom: 0.55em;
+  border-bottom: 1px solid #e4e4e7;
+  font-size: 1.5rem;
+}
+
+.prose-article h2 {
+  margin: 2em 0 0.8em;
+  font-size: 1.32rem;
+}
+
+.prose-article h3 {
+  margin: 1.7em 0 0.6em;
+  font-size: 1.14rem;
+}
+
+.prose-article h4 {
+  margin: 1.5em 0 0.5em;
+  font-size: 1.02rem;
+}
+
+.prose-article .heading-anchor {
+  margin-left: 0.45em;
+  color: #a1a1aa;
+  font-weight: 500;
+  text-decoration: none;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.prose-article h1:hover .heading-anchor,
+.prose-article h2:hover .heading-anchor,
+.prose-article h3:hover .heading-anchor,
+.prose-article h4:hover .heading-anchor,
+.prose-article .heading-anchor:focus-visible {
+  opacity: 1;
+}
+
+.prose-article a {
+  color: #2563eb;
+  text-decoration: underline;
+  text-decoration-color: rgba(37, 99, 235, 0.35);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition: text-decoration-color 0.15s ease;
+}
+
+.prose-article a:hover {
+  text-decoration-color: currentColor;
+}
+
+.prose-article strong {
+  color: #18181b;
+  font-weight: 600;
+}
+
+.prose-article em {
+  font-style: italic;
+}
+
+.prose-article del {
+  color: #a1a1aa;
+}
+
+.prose-article hr {
+  margin: 2.4em 0;
+  border: 0;
+  border-top: 1px solid #e4e4e7;
+}
+
+/* 列表 */
+.prose-article ul,
+.prose-article ol {
+  margin: 1.1em 0;
+  padding-left: 1.55em;
+}
+
+.prose-article ul {
+  list-style: disc;
+}
+
+.prose-article ul ul {
+  list-style: circle;
+}
+
+.prose-article ol {
+  list-style: decimal;
+}
+
+.prose-article li {
+  margin: 0.45em 0;
+  padding-left: 0.15em;
+}
+
+.prose-article li::marker {
+  color: #a1a1aa;
+}
+
+.prose-article li > p {
+  margin: 0.5em 0;
+}
+
+.prose-article li > ul,
+.prose-article li > ol {
+  margin: 0.4em 0;
+}
+
+.prose-article li > input[type="checkbox"] {
+  margin-right: 0.45em;
+  vertical-align: middle;
+}
+
+/* 行内代码 */
+.prose-article :not(pre) > code {
+  margin: 0 0.08em;
+  padding: 0.15em 0.4em;
+  border: 1px solid #e7e7ea;
+  border-radius: 6px;
+  background: #f4f4f5;
+  color: #be185d;
+  font-family: var(--font-mono);
+  font-size: 0.86em;
+  word-break: break-word;
+}
+
+/* 代码块 */
+.prose-article .code-block {
+  margin: 1.5em 0;
+  overflow: hidden;
+  border: 1px solid #2a2f3a;
+  border-radius: 14px;
+  background: #1b1f27;
+  box-shadow: 0 14px 34px -22px rgba(15, 23, 42, 0.55);
+}
+
+.prose-article .code-block-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.45rem 0.55rem 0.45rem 0.95rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  background: #222733;
+  color: #94a3b8;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  user-select: none;
+}
+
+.prose-article .code-block-lang {
+  letter-spacing: 0.04em;
+}
+
+.prose-article .code-copy {
+  appearance: none;
+  padding: 5px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.04);
+  color: #cbd5e1;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    background 0.15s ease,
+    color 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.prose-article .code-copy:hover {
+  border-color: rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+}
+
+.prose-article .code-copy.is-copied {
+  border-color: rgba(134, 239, 172, 0.4);
+  color: #86efac;
+}
+
+.prose-article .code-block pre {
+  margin: 0;
+  padding: 1rem 1.1rem;
+  overflow-x: auto;
+  background: #1b1f27 !important;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  line-height: 1.72;
+  tab-size: 2;
+  -webkit-overflow-scrolling: touch;
+}
+
+@media (min-width: 640px) {
+  .prose-article .code-block pre {
+    font-size: 0.85rem;
+  }
+}
+
+.prose-article .code-block pre code,
+.prose-article .code-block .hljs {
+  display: block;
+  padding: 0 !important;
+  border: 0;
+  background: transparent !important;
+  color: #cbd5e1;
+  font-family: var(--font-mono);
+  font-size: inherit;
+  white-space: pre;
+}
+
+.prose-article .code-block pre::-webkit-scrollbar {
+  height: 6px;
+}
+
+.prose-article .code-block pre::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.18);
+}
+
+/* 引用 */
+.prose-article blockquote {
+  margin: 1.5em 0;
+  padding: 0.85em 1.1em;
+  border-left: 3px solid #93c5fd;
+  border-radius: 0 12px 12px 0;
+  background: #f8fafc;
+  color: #3f3f46;
+}
+
+.prose-article blockquote p {
+  margin: 0.45em 0;
+}
+
+/* 图片 */
+.prose-article img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 1.2em auto;
+  border: 1px solid #e4e4e7;
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: 0 14px 34px -24px rgba(15, 23, 42, 0.3);
+  cursor: zoom-in;
+}
+
+.prose-article p > img:only-child {
+  margin: 1.5em auto;
+}
+
+/* 表格 */
+.prose-article .table-wrap {
+  margin: 1.6em 0;
+  overflow-x: auto;
+  border: 1px solid #e4e4e7;
+  border-radius: 12px;
+  background: #ffffff;
+  -webkit-overflow-scrolling: touch;
+}
+
+.prose-article table {
+  width: 100%;
+  margin: 0;
+  border-collapse: collapse;
+  font-size: 0.92em;
+  line-height: 1.6;
+}
+
+.prose-article thead {
+  background: #fafafa;
+}
+
+.prose-article th {
+  padding: 0.7em 1em;
+  border-bottom: 1px solid #e4e4e7;
+  color: #18181b;
+  font-weight: 600;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.prose-article td {
+  padding: 0.7em 1em;
+  border-top: 1px solid #f0f0f2;
+  vertical-align: top;
+}
+
+.prose-article tbody tr:first-child td {
+  border-top: 0;
+}
+
+.prose-article tbody tr:hover {
+  background: #fafafa;
+}
+
+/* ---------- 文章正文排版（深色） ---------- */
+
+html.dark .prose-article {
+  color: #d4d4d8;
+}
+
+html.dark .prose-article h1,
+html.dark .prose-article h2,
+html.dark .prose-article h3,
+html.dark .prose-article h4,
+html.dark .prose-article h5 {
+  color: #f4f4f5;
+}
+
+html.dark .prose-article h1 {
+  border-bottom-color: #27272a;
+}
+
+html.dark .prose-article .heading-anchor {
+  color: #71717a;
+}
+
+html.dark .prose-article a {
+  color: #60a5fa;
+  text-decoration-color: rgba(96, 165, 250, 0.4);
+}
+
+html.dark .prose-article strong {
+  color: #f4f4f5;
+}
+
+html.dark .prose-article del {
+  color: #71717a;
+}
+
+html.dark .prose-article hr {
+  border-top-color: #27272a;
+}
+
+html.dark .prose-article li::marker {
+  color: #71717a;
+}
+
+html.dark .prose-article :not(pre) > code {
+  border-color: #3f3f46;
+  background: #27272a;
+  color: #f9a8d4;
+}
+
+html.dark .prose-article .code-block {
+  border-color: #2e3440;
+  box-shadow: 0 14px 34px -22px rgba(0, 0, 0, 0.8);
+}
+
+html.dark .prose-article blockquote {
+  border-left-color: #3b82f6;
+  background: #18181b;
+  color: #a1a1aa;
+}
+
+html.dark .prose-article img {
+  border-color: #3f3f46;
+  box-shadow: 0 14px 34px -24px rgba(0, 0, 0, 0.7);
+}
+
+html.dark .prose-article .table-wrap {
+  border-color: #27272a;
+  background: #18181b;
+}
+
+html.dark .prose-article thead {
+  background: #1f1f23;
+}
+
+html.dark .prose-article th {
+  border-bottom-color: #27272a;
+  color: #f4f4f5;
+}
+
+html.dark .prose-article td {
+  border-top-color: #27272a;
+}
+
+html.dark .prose-article tbody tr:hover {
+  background: #1f1f23;
+}
